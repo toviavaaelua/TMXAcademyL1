@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-Week Intermediate Course: The Digital Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Clean Indigo Theme (Indigo Accent on Light Background) -->
+    <!-- Application Structure Plan: The application uses a top-down information hierarchy. It starts with a high-level visual summary (a radar chart) to show the core competencies at a glance. The main interactive component is a tabbed interface for the weekly curriculum, allowing users to explore the 10-week plan in manageable two-week chunks without being overwhelmed by a long document. This focused view is ideal for usability. The final section clearly presents the career outcomes in a visually distinct card grid, reinforcing the value proposition of the course. This structure guides the user from a broad overview to specific details and finally to tangible benefits. -->
+    <!-- Visualization & Content Choices: Report Info: Core themes of the course (documents, data, cloud, communication, presentation). -> Goal: Provide a holistic summary of skills. -> Viz/Presentation Method: Radar Chart (Chart.js/Canvas). -> Interaction: Hover tooltips provide clarity on skill areas. -> Justification: A radar chart effectively visualizes the multi-faceted skill set students will develop, showing a balanced curriculum. || Report Info: Week-by-week curriculum details. -> Goal: Organize and present sequential information. -> Viz/Presentation Method: Tabbed content cards. -> Interaction: Clicking a tab reveals detailed content for that period. -> Justification: This standard UX pattern is highly intuitive and breaks down dense information into digestible pieces, improving comprehension and engagement. || Report Info: List of potential job roles. -> Goal: Emphasize career benefits. -> Viz/Presentation Method: Icon-driven card grid. -> Interaction: Subtle hover effects for visual feedback. -> Justification: Cards are scannable, visually appealing, and highly responsive, making the career outcomes section clear and motivating. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- INSERTED SITE NAVIGATION BAR START -->
+    <nav class="sticky top-0 z-10 w-full bg-white/95 backdrop-blur-sm shadow-md py-4 mb-8">
+        <div class="container mx-auto max-w-6xl flex justify-center space-x-4 px-4">
+
+            <!-- 1. FUNDAMENTALS (Inactive) -->
+            <a href="index.html" class="px-5 py-2.5 font-bold rounded-lg text-teal-700 bg-teal-50 hover:bg-teal-100 transition-all duration-300">
+                Fundamentals
+            </a>
+
+            <!-- 2. INTERMEDIATE (Current Page - ACTIVE) -->
+            <a href="intermediate.html" class="px-5 py-2.5 font-bold rounded-lg text-white bg-teal-600 shadow-lg shadow-teal-400/50 transition-all duration-300">
+                Intermediate
+            </a>
+
+            <!-- 3. ADVANCED (Future Page - Inactive) -->
+            <a href="advanced.html" class="px-5 py-2.5 font-bold rounded-lg text-teal-700 bg-teal-50 hover:bg-teal-100 transition-all duration-300">
+                Advanced
+            </a>
+        </div>
+    </nav>
+    <!-- INSERTED SITE NAVIGATION BAR END -->
+
+    <div class="container mx-auto max-w-6xl p-4 sm:p-6 lg:p-8">
+
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Intermediate Course: The Digital Professional</h1>
+            <p class="mt-2 text-lg text-slate-600">Level up your skills for the modern, collaborative workplace.</p>
+        </header>
+
+        <main>
+            <section id="overview" class="mb-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800">Core Skill Development</h2>
+                    <p class="mt-2 text-slate-600 max-w-3xl mx-auto">This 10-week course is designed to build well-rounded expertise across five key professional areas, transforming you from a basic user into a confident digital specialist.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <div class="chart-container">
+                        <canvas id="skillRadarChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="curriculum-explorer" class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Explore the 10-Week Plan</h2>
+                    <p class="text-slate-600">Select a two-week block to see the specific skills, concepts, and hands-on projects you'll complete. Each stage builds on the last, ensuring you master each concept before moving on.</p>
+                </div>
+                
+                <div id="week-tabs" class="flex flex-wrap justify-center gap-2 border-b border-slate-200 pb-4 mb-8">
+                </div>
+
+                <div id="week-content-container" class="transition-opacity duration-500 min-h-[300px]">
+                </div>
+            </section>
+
+            <section id="final-outcomes" class="mt-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800">Potential Career Outcomes</h2>
+                    <p class="mt-2 text-slate-600 max-w-3xl mx-auto">Graduates from this course are ready for roles that require strong organizational, analytical, and multi-platform skills.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-5xl mb-4 text-indigo-600">🗂️</div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Digital Content Specialist</h3>
+                        <p class="text-slate-600">Manage and organize information across cloud platforms for a team or small business.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-5xl mb-4 text-indigo-600">🧑‍💼</div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Administrative Assistant</h3>
+                        <p class="text-slate-600">Handle advanced correspondence, manage complex schedules, and prepare summary reports.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-5xl mb-4 text-indigo-600">⌨️</div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Data Entry Specialist</h3>
+                        <p class="text-slate-600">Use data validation and pivot tables to ensure data quality and provide simple analyses.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-5xl mb-4 text-indigo-600">🌐</div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Virtual Assistant</h3>
+                        <p class="text-slate-600">Handle remote work requiring cloud collaboration and digital communication mastery.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 py-6 border-t border-slate-200">
+            <p class="text-slate-500">Tech Academy | Intermediate Course Explorer</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const curriculumData = [
+                {
+                    weeks: "1-2",
+                    focus: "Advanced Word Processing",
+                    concepts: "Deep dive into **collaborative document editing** (Track Changes, Commenting, Accepting/Rejecting edits). Mastering document structure using **styles, sections, and automated Table of Contents (TOC)** generation. Introduction to **Mail Merge** for mass personalized letters.",
+                    project: "<b>Professional Report Template:</b> Design a 10-page document template that includes a Table of Contents, consistent section formatting, and professional branding.",
+                    assessment: "Successfully generate **5 unique personalized letters** using Mail Merge from a spreadsheet source file."
+                },
+                {
+                    weeks: "3-4",
+                    focus: "Data Management & Analysis",
+                    concepts: "Going beyond simple formulas. Use of powerful functions like **VLOOKUP** (or equivalent) and **INDEX/MATCH** for advanced lookups. Applying **Conditional Formatting** to highlight key data points. Creating interactive summary reports using **Pivot Tables** and basic chart filtering.",
+                    project: "<b>Inventory Tracker & Report:</b> Create a simple pivot table report summarizing product sales or inventory using sample data, including filtering options.",
+                    assessment: "Submit a **dynamic financial report** featuring a Pivot Table, VLOOKUP to enrich data, and 3 clearly formatted Conditional Formatting rules."
+                },
+                {
+                    weeks: "5-6",
+                    focus: "Cloud & Collaboration",
+                    concepts: "Focus on cloud platform features (e.g., Google Drive/OneDrive). Securely sharing files using **specific user permissions**. Understanding **version history** and recovery. Using cloud-based collaboration tools (like Trello/Asana) to assign and track tasks.",
+                    project: "<b>Team Project Setup:</b> Use a cloud platform (e.g., Trello or Asana) to set up and manage a simple workflow for a collaborative task.",
+                    assessment: "Conduct a **collaborative editing session** (documented proof of revision/version history) and demonstrate the setup and management of a **5-step team workflow** in the chosen project tool."
+                },
+                {
+                    weeks: "7-8",
+                    focus: "Digital Communication & Brand",
+                    concepts: "Professional **email etiquette (Netiquette)**, including appropriate tone, subject lines, and handling large attachments (cloud links). Crafting a compelling professional narrative. Setting up a professional **LinkedIn** profile, optimizing it with keywords, and understanding basic networking principles.",
+                    project: "<b>Optimized LinkedIn Profile:</b> A fully completed professional profile, including a strong summary and skills section based on their new CV.",
+                    assessment: "Publish a **fully optimized LinkedIn profile** (including a summary and work history) and draft **three professional email responses** to complex scenarios (e.g., follow-up, complaint, negotiation)."
+                },
+                {
+                    weeks: "9-10",
+                    focus: "Process Documentation & Presentation",
+                    concepts: "Designing simple, effective **digital forms** for collecting structured data. Translating data (from Week 4) into clear, persuasive **presentation visuals**. Techniques for effective **public speaking** and managing presentation anxiety. This culminates in the final pitch.",
+                    project: "<b>Final Project: Comprehensive Pitch:</b> Present a business idea or department improvement plan, using Forms to gather 'customer' feedback, Pivot Tables to analyze results, and a Presentation to pitch the findings.",
+                    assessment: "<b>Deliver a 5-minute Comprehensive Pitch</b> to the class/staff, backed by data collected via a custom digital form and visualized using a chart created from the Week 4 data."
+                }
+            ];
+
+            const tabsContainer = document.getElementById('week-tabs');
+            const contentContainer = document.getElementById('week-content-container');
+            let activeTab = null;
+            
+            // Define the Indigo color codes for Chart.js consistency
+            const indigoColor = 'rgb(79, 70, 229)'; // Tailwind indigo-600
+            const indigoBackground = 'rgba(79, 70, 229, 0.2)';
+
+            function showWeek(weekIndex) {
+                const weekData = curriculumData[weekIndex];
+                
+                contentContainer.style.opacity = 0;
+                
+                setTimeout(() => {
+                    contentContainer.innerHTML = `
+                        <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4">${weekData.focus}</h3>
+                            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                                <div class="col-span-1">
+                                    <h4 class="font-semibold text-slate-700 mb-2 border-b pb-2">💡 Key Skills & Concepts</h4>
+                                    <p class="mt-2 text-slate-600 text-sm">${weekData.concepts}</p>
+                                </div>
+                                <div class="col-span-1">
+                                    <h4 class="font-semibold text-slate-700 mb-2 border-b pb-2">🛠️ Project / Deliverable</h4>
+                                    <p class="mt-2 text-slate-600 text-sm">${weekData.project}</p>
+                                </div>
+                                <div class="col-span-1">
+                                    <h4 class="font-semibold text-slate-700 mb-2 border-b pb-2">✅ Assessment Outcome</h4>
+                                    <p class="mt-2 text-slate-600 text-sm">${weekData.assessment}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    contentContainer.style.opacity = 1;
+                }, 200);
+
+                // Update active/inactive classes for the consistent button style
+                if (activeTab) {
+                    activeTab.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-400/50');
+                    activeTab.classList.add('bg-indigo-50', 'text-indigo-800', 'hover:bg-indigo-100');
+                }
+                const newActiveTab = tabsContainer.children[weekIndex];
+                newActiveTab.classList.remove('bg-indigo-50', 'text-indigo-800', 'hover:bg-indigo-100');
+                newActiveTab.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-400/50');
+                activeTab = newActiveTab;
+            }
+
+            curriculumData.forEach((week, index) => {
+                const tab = document.createElement('button');
+                tab.innerHTML = `<span class="font-bold">Weeks ${week.weeks}</span>`;
+                // Initial styling for inactive button, using Indigo theme
+                tab.className = 'px-5 py-2.5 font-medium text-sm transition-all duration-300 rounded-lg bg-indigo-50 text-indigo-800 hover:bg-indigo-100';
+                tab.addEventListener('click', () => showWeek(index));
+                tabsContainer.appendChild(tab);
+            });
+
+            const ctx = document.getElementById('skillRadarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Document Processing', 
+                        'Data Analysis', 
+                        'Cloud Collaboration', 
+                        'Digital Branding', 
+                        'Presentation & Pitching'
+                    ],
+                    datasets: [{
+                        label: 'Skill Level',
+                        data: [9, 8, 9, 8, 10],
+                        fill: true,
+                        backgroundColor: indigoBackground, // Consistent color
+                        borderColor: indigoColor, // Consistent color
+                        pointBackgroundColor: indigoColor, // Consistent color
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: indigoColor // Consistent color
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0,0,0,0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 13,
+                                    weight: '500'
+                                },
+                                color: '#334155'
+                            },
+                            ticks: {
+                                backdropColor: 'rgba(255,255,255,0.8)',
+                                stepSize: 2
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            showWeek(0);
+        });
+    </script>
+</body>
+</html>
